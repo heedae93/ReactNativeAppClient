@@ -4,9 +4,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import LoginScreen from './screens/LoginScreen';
-import MainScreen from './screens/MainScreens';
-import TodoScreen from './screens/TodoScreen';
 import CameraScreen from './screens/CameraScreen';
+import BottomTabNavigator from './navigation/BottomTabNavigator';
 
 import { RootStackParamList } from './types';
 
@@ -22,24 +21,14 @@ export default function App() {
           options={{ headerShown: false }}
         />
         <Stack.Screen
-          name="Home"
-          component={MainScreen}
+          name="MainTabs"
+          component={BottomTabNavigator}
           options={{ headerShown: false }}
         />
         <Stack.Screen
           name="Camera"
           component={CameraScreen}
           options={{ headerShown: false, presentation: 'modal' }}
-        />
-        <Stack.Screen
-          name="Todo"
-          component={TodoScreen}
-          options={{
-            title: '오늘의 할일',
-            headerBackVisible: false,
-            headerTintColor: '#191f28',
-            headerTitleStyle: { fontWeight: 'bold' }
-          }}
         />
       </Stack.Navigator>
       <StatusBar style="auto" />

@@ -2,10 +2,10 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Image, SafeAreaView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../types';
+import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import { BottomTabParamList } from '../types';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
+type Props = BottomTabScreenProps<BottomTabParamList, 'Home'>;
 
 const MainScreen = ({ navigation }: Props) => {
     return (
@@ -45,42 +45,6 @@ const MainScreen = ({ navigation }: Props) => {
                 </ScrollView>
             </View>
 
-            {/* Custom Bottom Navigation Bar */}
-            <View style={styles.bottomBar}>
-                <TouchableOpacity style={styles.tabItem} activeOpacity={0.7}>
-                    <Ionicons name="home" size={24} color="#3182f6" />
-                    <Text style={[styles.tabText, { color: '#3182f6' }]}>홈</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                    style={styles.tabItem}
-                    onPress={() => navigation.navigate('Todo')}
-                    activeOpacity={0.7}
-                >
-                    <Ionicons name="checkbox-outline" size={24} color="#b0b8c1" />
-                    <Text style={styles.tabText}>할일</Text>
-                </TouchableOpacity>
-
-                {/* Central Camera Button - Inline */}
-                <TouchableOpacity
-                    style={styles.tabItem}
-                    onPress={() => navigation.navigate('Camera')}
-                    activeOpacity={0.9}
-                >
-                    <View style={styles.cameraButtonInner}>
-                        <Ionicons name="camera" size={28} color="white" />
-                    </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                    style={styles.tabItem}
-                    onPress={() => navigation.replace('Login')}
-                    activeOpacity={0.7}
-                >
-                    <Ionicons name="person-outline" size={24} color="#b0b8c1" />
-                    <Text style={styles.tabText}>마이</Text>
-                </TouchableOpacity>
-            </View>
         </SafeAreaView>
     );
 };
@@ -94,7 +58,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     scrollContent: {
-        paddingBottom: 80, // Space for bottom bar
+        paddingBottom: 20,
     },
     topSection: {
         paddingHorizontal: 24,

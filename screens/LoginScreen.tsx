@@ -13,7 +13,7 @@ const LoginScreen = ({ navigation }: Props) => {
     const [showPassword, setShowPassword] = useState(false);
 
     const handleLogin = () => {
-        navigation.replace('Home');
+        navigation.replace('MainTabs');
     };
 
     return (
