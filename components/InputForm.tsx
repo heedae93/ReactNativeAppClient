@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, TextInput, View, Button } from 'react-native';
 
-const InputForm = () => {
+const InputForm: React.FC = () => {
     return (
         <View style={styles.container}>
             <TextInput placeholder="Todo Input" style={styles.input} />

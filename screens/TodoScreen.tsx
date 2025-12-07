@@ -3,7 +3,12 @@ import { StyleSheet, View, Text, SafeAreaView } from 'react-native';
 import InputForm from '../components/InputForm';
 import TodoItem from '../components/TodoItem';
 
-const TodoScreen = () => {
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'Todo'>;
+
+const TodoScreen = ({ }: Props) => {
     return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>

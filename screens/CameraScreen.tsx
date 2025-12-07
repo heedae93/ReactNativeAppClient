@@ -1,11 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, SafeAreaView, Dimensions } from 'react-native';
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import { CameraView, useCameraPermissions, CameraType } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
 
-const CameraScreen = ({ navigation }) => {
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'Camera'>;
+
+const CameraScreen = ({ navigation }: Props) => {
     const [permission, requestPermission] = useCameraPermissions();
-    const [facing, setFacing] = useState('back');
+    const [facing, setFacing] = useState<CameraType>('back');
 
     if (!permission) {
         // Camera permissions are still loading
@@ -97,6 +102,9 @@ const styles = StyleSheet.create({
         color: 'white',
         fontWeight: 'bold',
         fontSize: 16,
+    },
+    closeButton: {
+        padding: 10,
     },
     closeButtonText: {
         color: '#666',

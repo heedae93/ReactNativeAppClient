@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, Platform, Image, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-const LoginScreen = ({ navigation }) => {
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
+
+const LoginScreen = ({ navigation }: Props) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -237,6 +242,10 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         height: 52,
         borderRadius: 12,
+    },
+    socialButtonText: {
+        fontSize: 15,
+        fontWeight: '600',
     },
     kakaoButton: {
         backgroundColor: '#fee500',

@@ -2,7 +2,12 @@ import React from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Image, SafeAreaView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-const MainScreen = ({ navigation }) => {
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../types';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
+
+const MainScreen = ({ navigation }: Props) => {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.mainContent}>

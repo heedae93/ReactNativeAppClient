@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-const TodoItem = () => {
+const TodoItem: React.FC = () => {
     return (
         <View style={styles.item}>
             <Text>Todo Item</Text>

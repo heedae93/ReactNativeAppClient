@@ -8,7 +8,9 @@ import MainScreen from './screens/MainScreens';
 import TodoScreen from './screens/TodoScreen';
 import CameraScreen from './screens/CameraScreen';
 
-const Stack = createNativeStackNavigator();
+import { RootStackParamList } from './types';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
@@ -34,7 +36,7 @@ export default function App() {
           component={TodoScreen}
           options={{
             title: '오늘의 할일',
-            headerBackTitleVisible: false,
+            headerBackVisible: false,
             headerTintColor: '#191f28',
             headerTitleStyle: { fontWeight: 'bold' }
           }}
